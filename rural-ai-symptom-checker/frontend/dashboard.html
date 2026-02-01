@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural AI Symptom Checker - Dashboard</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-green-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-heartbeat text-white text-2xl mr-3"></i>
+                    <h1 class="text-white text-xl font-semibold">Rural AI Symptom Checker</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="logoutButton" class="text-white hover:text-green-200 transition duration-200">
+                        <i class="fas fa-sign-out-alt mr-1"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Welcome back, Healthcare Worker!</h2>
+                    <p class="text-gray-600 mt-1">How can I help you assess your patient's symptoms today?</p>
+                </div>
+                <div class="text-green-600">
+                    <i class="fas fa-user-md text-4xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 cursor-pointer" onclick="window.location.href='/chatbot.html'">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-stethoscope text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 ml-4">New Symptom Check</h3>
+                </div>
+                <p class="text-gray-600 text-sm">Start a new AI-assisted symptom assessment for your patient.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 cursor-pointer" onclick="window.location.href='/history.html'">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-history text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 ml-4">View History</h3>
+                </div>
+                <p class="text-gray-600 text-sm">Review previous symptom assessments and patient interactions.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 cursor-pointer">
+                <div class="flex items-center mb-4">
+                    <div class="bg-purple-100 p-3 rounded-full">
+                        <i class="fas fa-book-medical text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 ml-4">Medical Resources</h3>
+                </div>
+                <p class="text-gray-600 text-sm">Access medical guidelines and reference materials.</p>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-semibold text-gray-800">Recent Assessments</h3>
+                <a href="/history.html" class="text-green-600 hover:text-green-700 text-sm font-medium">View All</a>
+            </div>
+            <div id="recentAssessments" class="space-y-3">
+                <div class="text-center py-8 text-gray-500">
+                    <i class="fas fa-stethoscope text-4xl mb-2"></i>
+                    <p>No recent assessments found.</p>
+                    <p class="text-sm">Start a new symptom check to see your history here.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Doctors -->
+        <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+                <i class="fas fa-user-md mr-2 text-blue-600"></i>
+                Available Doctors
+            </h3>
+            <div id="availableDoctors" class="space-y-4">
+                <div class="text-center py-8 text-gray-500">
+                    <i class="fas fa-spinner fa-spin text-blue-500 text-2xl mb-2"></i>
+                    <p>Loading available doctors...</p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="/js/auth.js?v=2"></script>
+    <script src="/js/dashboard.js?v=2"></script>
+</body>
+</html>

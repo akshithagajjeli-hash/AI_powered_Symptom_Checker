@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Test</title>
+</head>
+<body>
+    <h1>Login Test</h1>
+    
+    <form id="testLoginForm">
+        <input type="email" id="testEmail" value="test@example.com" placeholder="Email">
+        <input type="password" id="testPassword" value="test123456" placeholder="Password">
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div id="testResult"></div>
+    
+    <script>
+        document.getElementById('testLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('testEmail').value;
+            const password = document.getElementById('testPassword').value;
+            const resultDiv = document.getElementById('testResult');
+            
+            try {
+                resultDiv.innerHTML = 'Testing login...';
+                
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+                
+                resultDiv.innerHTML += '<br>Response status: ' + response.status;
+                
+                const data = await response.json();
+                resultDiv.innerHTML += '<br>Response data: ' + JSON.stringify(data);
+                
+                if (response.ok) {
+                    resultDiv.innerHTML += '<br><span style="color: green;">✓ Login successful!</span>';
+                } else {
+                    resultDiv.innerHTML += '<br><span style="color: red;">✗ Login failed: ' + (data.detail || 'Unknown error') + '</span>';
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML += '<br><span style="color: red;">✗ Error: ' + error.message + '</span>';
+                console.error('Full error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

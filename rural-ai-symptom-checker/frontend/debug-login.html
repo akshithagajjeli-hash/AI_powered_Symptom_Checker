@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Login</title>
+</head>
+<body>
+    <h1>Debug Login Test</h1>
+    
+    <form id="debugLoginForm">
+        <input type="email" id="debugEmail" value="test@example.com" placeholder="Email">
+        <input type="password" id="debugPassword" value="test123456" placeholder="Password">
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div id="debugResult"></div>
+    
+    <script>
+        // Override the handleLogin function to add debugging
+        async function debugHandleLogin(event) {
+            event.preventDefault();
+            console.log('Debug: Form submitted');
+            
+            const email = document.getElementById('debugEmail').value.trim();
+            const password = document.getElementById('debugPassword').value;
+            const resultDiv = document.getElementById('debugResult');
+            
+            console.log('Debug: Email:', email);
+            console.log('Debug: Password:', password ? '[REDACTED]' : 'EMPTY');
+            
+            resultDiv.innerHTML = 'Testing login...<br>';
+            
+            try {
+                console.log('Debug: Making fetch request to /auth/login');
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email, password: password })
+                });
+                
+                console.log('Debug: Response status:', response.status);
+                console.log('Debug: Response headers:', response.headers);
+                
+                resultDiv.innerHTML += 'Response status: ' + response.status + '<br>';
+                
+                const data = await response.json();
+                console.log('Debug: Response data:', data);
+                resultDiv.innerHTML += 'Response data: ' + JSON.stringify(data) + '<br>';
+                
+                if (response.ok) {
+                    resultDiv.innerHTML += '<span style="color: green;">✓ Login successful!</span><br>';
+                    console.log('Debug: Login successful, storing token');
+                    localStorage.setItem('access_token', data.access_token);
+                } else {
+                    resultDiv.innerHTML += '<span style="color: red;">✗ Login failed: ' + (data.detail || 'Unknown error') + '</span><br>';
+                    console.error('Debug: Login failed:', data);
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML += '<span style="color: red;">✗ Error: ' + error.message + '</span><br>';
+                console.error('Debug: Full error:', error);
+            }
+        }
+        
+        document.getElementById('debugLoginForm').addEventListener('submit', debugHandleLogin);
+        console.log('Debug: Event listener attached');
+    </script>
+</body>
+</html>

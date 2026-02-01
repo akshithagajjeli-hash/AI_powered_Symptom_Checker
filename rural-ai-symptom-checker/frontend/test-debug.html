@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>Authentication Debug Test</h1>
+    
+    <div id="test-results"></div>
+    
+    <script>
+        // Test basic functionality
+        const results = document.getElementById('test-results');
+        
+        function addResult(message, success = true) {
+            const div = document.createElement('div');
+            div.style.color = success ? 'green' : 'red';
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        // Test 1: Check if auth.js loads
+        if (typeof API_BASE_URL !== 'undefined') {
+            addResult('✓ API_BASE_URL is defined: ' + API_BASE_URL);
+        } else {
+            addResult('✗ API_BASE_URL is not defined', false);
+        }
+        
+        // Test 2: Check if getAuthHeaders function exists
+        if (typeof getAuthHeaders === 'function') {
+            addResult('✓ getAuthHeaders function exists');
+        } else {
+            addResult('✗ getAuthHeaders function does not exist', false);
+        }
+        
+        // Test 3: Check if auth-forms.js functions exist
+        if (typeof handleLogin === 'function') {
+            addResult('✓ handleLogin function exists');
+        } else {
+            addResult('✗ handleLogin function does not exist', false);
+        }
+        
+        if (typeof handleRegister === 'function') {
+            addResult('✓ handleRegister function exists');
+        } else {
+            addResult('✗ handleRegister function does not exist', false);
+        }
+        
+        // Test 4: Check localStorage
+        try {
+            localStorage.setItem('test', 'test');
+            localStorage.removeItem('test');
+            addResult('✓ localStorage is working');
+        } catch (e) {
+            addResult('✗ localStorage error: ' + e.message, false);
+        }
+        
+        // Test 5: Check fetch API
+        if (typeof fetch === 'function') {
+            addResult('✓ fetch API is available');
+        } else {
+            addResult('✗ fetch API is not available', false);
+        }
+        
+        // Test 6: Make a test API call
+        fetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: 'test@example.com', password: 'test123456' })
+        })
+        .then(response => {
+            addResult('✓ API call successful, status: ' + response.status);
+            return response.json();
+        })
+        .then(data => {
+            addResult('✓ Got response: ' + JSON.stringify(data).substring(0, 100) + '...');
+        })
+        .catch(error => {
+            addResult('✗ API call failed: ' + error.message, false);
+        });
+    </script>
+    
+    <!-- Include the auth scripts -->
+    <script src="/static/js/auth.js?v=2"></script>
+    <script src="/static/js/auth-forms.js?v=2"></script>
+</body>
+</html>
